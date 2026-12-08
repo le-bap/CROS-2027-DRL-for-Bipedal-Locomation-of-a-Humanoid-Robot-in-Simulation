@@ -25,10 +25,10 @@
 % The following packages can be found on http:\\www.ctan.org
 \usepackage{graphicx} % for pdf, bitmapped graphics files
 %\usepackage{epsfig} % for postscript graphics files
-\usepackage{mathptmx} % assumes new font selection scheme installed
-\usepackage{times} % assumes new font selection scheme installed
+\usepackage{newtxtext} % Times text
+\usepackage{newtxmath} % Times math
 \usepackage{amsmath} % assumes amsmath package installed
-\usepackage{amssymb}  % assumes amsmath package installed
+% amssymb removed: newtxmath already provides the AMS symbols
 \usepackage{booktabs}
 \newcommand{\ind}{\mathbf{1}}
 
@@ -39,7 +39,7 @@ Deep Reinforcement Learning for Bipedal Locomotion\\of a Humanoid Robot in Simul
 \author{Letizia L. Baptistella$^{1}$, Manuella F. Peres$^{1}$, Rafaela A. de Campos$^{1}$,\\
 Isaac Jesus da Silva$^{2}$, and Reinaldo A. C. Bianchi$^{3}$%
 \thanks{$^{1}$Computer Science, Centro Universit\'ario FEI, S\~ao Bernardo do Campo, SP, Brazil
-        {\tt\small \{uniflbaptistella, unifmperes, unifrcampos\}@fei.edu.br}}%
+        {\tt\small uniflbaptistella@fei.edu.br, unifmperes@fei.edu.br, unifrcampos@fei.edu.br}}%
 \thanks{$^{2}$Department of Computer Science, Centro Universit\'ario FEI
         {\tt\small isaacjesus@fei.edu.br}}%
 \thanks{$^{3}$Department of Electrical Engineering, Centro Universit\'ario FEI
@@ -148,14 +148,17 @@ r_t = w_x \Delta x_t + b + w_s H_t - w_a \lVert \mathbf{a}_t \rVert^2 - w_f \ind
 \end{equation}
 where $\Delta x_t$ is the displacement along the considered axis, $b$ a constant per-step term, $H_t$ groups height and verticality measures and $\mathbf{a}_t$ is the normalized action. The action penalty regularizes the command and is not a direct measurement of torque or energy use. This expression summarizes one specific version, not a single function kept throughout the project.
 
-The task was then reformulated with a fixed target. With horizontal robot position $\mathbf{p}_t$ and target position $\mathbf{p}_g$, the desired direction is $\mathbf{e}_t = (\mathbf{p}_g - \mathbf{p}_t)/\lVert\mathbf{p}_g - \mathbf{p}_t\rVert$, the velocity toward the target is $v_t^g = \mathbf{v}_t^{\top}\mathbf{e}_t$, and the progress between consecutive states is
-\begin{equation}
-\Delta d_t = d_{t-1} - d_t, \qquad d_t = \lVert \mathbf{p}_g - \mathbf{p}_t \rVert .
-\end{equation}
+The task was then reformulated with a fixed target. With horizontal robot position $\mathbf{p}_t$ and target position $\mathbf{p}_g$, the desired direction $\mathbf{e}_t$, the velocity $v_t^g$ toward the target (with $\mathbf{v}_t$ the horizontal velocity) and the progress $\Delta d_t$ between consecutive states are
+\begin{align}
+\mathbf{e}_t &= \frac{\mathbf{p}_g - \mathbf{p}_t}{\lVert \mathbf{p}_g - \mathbf{p}_t \rVert}, \\
+v_t^g &= \mathbf{v}_t^{\top}\mathbf{e}_t, \\
+\Delta d_t &= d_{t-1} - d_t, \qquad d_t = \lVert \mathbf{p}_g - \mathbf{p}_t \rVert .
+\end{align}
 Target-oriented versions investigated progress incentives and penalties on knee configuration and body orientation; later versions added terms for alignment, lateral deviation, velocity, trunk projection, foot support and command smoothness. These formulations are grouped as
-\begin{equation}
-\begin{split}r_t = {}& b + \sum_i w_i R_i(s_t,a_t) - \sum_j \beta_j P_j(s_t,a_t)\\ & + B_g \ind_{\text{arrival}} - F \ind_{\text{fall}},\end{split}
-\end{equation}
+\begin{align}
+r_t ={}& b + \sum_i w_i R_i(\mathbf{s}_t,\mathbf{a}_t) - \sum_j \beta_j P_j(\mathbf{s}_t,\mathbf{a}_t) \nonumber\\
+& + B_g \ind_{\text{arrival}} - F \ind_{\text{fall}},
+\end{align}
 where $R_i$ are incentives and $P_j$ penalties; the exact terms and weights depend on the environment version of each experiment. Recent exploratory versions also added penalties for excessive trunk inclination, body projection ahead of the feet, trajectory deviation, rotation relative to the target, fast landings (vertical foot speed at touchdown) and abrupt lifting of the other leg before an initial 40~ms support window. These are learning incentives, not mechanical constraints or stability guarantees.
 
 \subsection{Gait Reference and Residual Control}
@@ -163,16 +166,17 @@ where $R_i$ are incentives and $P_j$ penalties; the exact terms and weights depe
 Besides reaching the target, the form of locomotion was addressed through a periodic gait reference specifying hip, knee and ankle motions over a cycle, including a flexed posture and scheduled double-support intervals. A kinematic preview was used to inspect poses and foot-sole orientation; it changes the model configuration directly and does not show that the motion is dynamically stable.
 
 Training with the reference had two stages. First, PPO was trained to track the gait in place, with incentives for reproducing the poses and penalties for horizontal displacement and loss of balance. The resulting policy then initialized the displacement training, in which the progress and arrival objectives were reintroduced. The leg-joint tracking error is
-\begin{equation}
-\begin{split}E_t &= \frac{1}{|J|}\sum_{j\in J}\left(\frac{\delta q_{j,t} - \delta q^{\text{ref}}_{j,t}}{\sigma_j}\right)^{2},\\ R^{\text{pose}}_t &= \exp(-E_t),\end{split}
-\end{equation}
+\begin{align}
+E_t &= \frac{1}{\lvert J\rvert}\sum_{j\in J}\left(\frac{\delta q_{j,t} - \delta q^{\text{ref}}_{j,t}}{\sigma_j}\right)^{2}, \\
+R^{\text{pose}}_t &= \exp(-E_t),
+\end{align}
 where $J$ is the set of considered joints, $\delta q_{j,t}$ the joint displacement from the initial configuration, $\delta q^{\text{ref}}_{j,t}$ the reference and $\sigma_j$ a normalization scale. The commanded actuator targets combine the reference and the network correction,
 \begin{equation}
-\mathbf{u}^{*}_t = \mathrm{clip}\big(\mathbf{u}^{\text{ref}}(\phi_t) + \mathbf{S}\mathbf{a}_t\big),
+\mathbf{u}^{*}_t = \mathrm{clip}\left(\mathbf{u}^{\text{ref}}(\phi_t) + \mathbf{S}\mathbf{a}_t\right),
 \end{equation}
 with $\phi_t$ the gait phase and $\mathbf{S}$ the per-actuator correction scales; clipping respects the command ranges defined in the model. A temporal filter is applied before sending the command:
 \begin{equation}
-\mathbf{u}_t = \mathrm{clip}\big[\mathbf{u}_{t-1} + \alpha(\mathbf{u}^{*}_t - \mathbf{u}_{t-1})\big].
+\mathbf{u}_t = \mathrm{clip}\left[\mathbf{u}_{t-1} + \alpha\left(\mathbf{u}^{*}_t - \mathbf{u}_{t-1}\right)\right].
 \end{equation}
 The strategy is thus a reference-guided residual control: the gait provides part of the movement structure, while the PPO-trained network learns corrections from observations and rewards. The policy remains learned by deep RL, although the gait shape is not discovered entirely from scratch. The scheduled support intervals do not guarantee that physical contacts occur at the planned phases.
 
@@ -273,13 +277,6 @@ This paper presented a bipedal locomotion policy for the Atom humanoid robot, ob
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\section{ACKNOLEDGEMENTS}
-
-I want to ta
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 
 \begin{thebibliography}{99}
 
