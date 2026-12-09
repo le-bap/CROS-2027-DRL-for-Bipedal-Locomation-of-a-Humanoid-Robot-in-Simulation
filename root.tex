@@ -37,7 +37,7 @@ Deep Reinforcement Learning for Bipedal Locomotion\\of a Humanoid Robot in Simul
 }
 
 \author{Letizia L. Baptistella$^{1}$, Manuella F. Peres$^{1}$, Rafaela A. de Campos$^{1}$,\\
-Isaac Jesus da Silva$^{2}$, and Reinaldo A. C. Bianchi$^{3}$%
+Reinaldo A. C. Bianchi$^{2}$, and Isaac Jesus da Silva$^{3}$%
 \thanks{$^{1}$Computer Science, Centro Universit\'ario FEI, S\~ao Bernardo do Campo, SP, Brazil
         {\tt\small uniflbaptistella@fei.edu.br, unifmperes@fei.edu.br, unifrcampos@fei.edu.br}}%
 \thanks{$^{2}$Department of Computer Science, Centro Universit\'ario FEI
@@ -57,7 +57,9 @@ Isaac Jesus da Silva$^{2}$, and Reinaldo A. C. Bianchi$^{3}$%
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-Bipedal locomotion requires the coordination of many joints and the continuous maintenance of balance. This paper presents the development of a locomotion policy for the Atom humanoid robot of the RoboFEI Humanoid team, trained with deep reinforcement learning in simulation. The robot was modeled and integrated into the MuJoCo physics engine, and the Proximal Policy Optimization (PPO) algorithm was applied through a Gymnasium-compatible environment. Reward functions oriented to stability, displacement and heading were iteratively refined, and combined with a periodic gait reference on top of which the policy learns residual corrections. In the deterministic evaluation of the selected model, Atom reached the arrival region of a target initially placed 5 m away, without falling, in 17.43 s of simulated time, with an average progress speed of approximately 0.27 m/s. The results show that the approach can produce target-directed locomotion under the evaluated conditions and provide a basis for further improvement of the gait in simulation.
+Bipedal locomotion requires the coordination of many joints and the continuous maintenance of balance. For Atom, a humanoid robot developed by the RoboFEI team, the walking gait has so far been designed manually. This paper presents the first learned walking policy for a simulated model of Atom, trained with deep reinforcement learning as an alternative to manual gait design. The robot was modeled and integrated into the MuJoCo physics engine, and the Proximal Policy Optimization algorithm was applied through a Gymnasium-compatible environment. Reward functions targeting stability, forward displacement, and heading were iteratively refined and combined with a periodic gait reference, over which the policy learns residual corrections. In a deterministic evaluation, the selected policy reached the arrival region of a target placed 5 meters away without falling, in 17.43 seconds of simulated time, at an average progress speed of approximately 0.27 meters per second. These results show that the approach can produce target-directed walking for the simulated robot under the evaluated conditions, and provide a basis for further improvement of the walk in simulation.
+
+Index Terms— bipedal locomotion, humanoid robot, deep reinforcement learning, proximal policy optimization.        
 \end{abstract}
 
 
