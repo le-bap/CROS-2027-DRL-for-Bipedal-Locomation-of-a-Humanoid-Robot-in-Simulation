@@ -107,9 +107,9 @@ Atom's parts were designed in Autodesk Fusion and assembled in Onshape, where ph
 
 The model was exported to MJCF using the Onshape-to-Robot tool developed by the Rhoban team \cite{c17}. It has 20 actuated joints: 12 in the legs (hip, knee and ankle), six in the arms (shoulder and elbow) and two in the head (pan and tilt) (Fig.~\ref{fig:atom}). The export produced a \texttt{robot.xml} file (bodies, joints, geometries, actuators) and a \texttt{scene.xml} file (robot, ground and target). Collision meshes were merged and simplified. After export, joint names and directions, actuator--joint association and foot--ground interaction were verified, since inconsistencies in these properties compromise the interpretation of the learned actions.
 
-\begin{figure}[!b]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.62\columnwidth]{fig_atom.png}
+\includegraphics[width=0.62\columnwidth]{atom-joints.png}
 \caption{The Atom humanoid model (20 actuated joints) in the MuJoCo simulation.}
 \label{fig:atom}
 \end{figure}
