@@ -1,84 +1,91 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%2345678901234567890123456789012345678901234567890123456789012345678901234567890
-%        1         2         3         4         5         6         7         8
-
-\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
-
-%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
-
-\IEEEoverridecommandlockouts                              % This command is only needed if 
-                                                          % you want to use the \thanks command
-
-\overrideIEEEmargins                                      % Needed to meet printer requirements.
-
-%In case you encounter the following error:
-%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
-%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
-%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
-%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
-%\pdfobjcompresslevel=0
-%\pdfminorversion=4
-
-% See the \addtolength command later in the file to balance the column lengths
-% on the last page of the document
-
-% The following packages can be found on http:\\www.ctan.org
-\usepackage{graphicx} % for pdf, bitmapped graphics files
-%\usepackage{epsfig} % for postscript graphics files
-\usepackage{newtxtext} % Times text
-\usepackage{newtxmath} % Times math
-\usepackage{amsmath} % assumes amsmath package installed
-% amssymb removed: newtxmath already provides the AMS symbols
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote.
+% If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
 \usepackage{booktabs}
 \newcommand{\ind}{\mathbf{1}}
 
-\title{\LARGE \bf
-Deep Reinforcement Learning for Bipedal Locomotion\\of a Humanoid Robot in Simulation
-}
-
-\author{Letizia L. Baptistella$^{1}$, Manuella F. Peres$^{1}$, Rafaela A. de Campos$^{1}$,\\
-Reinaldo A. C. Bianchi$^{2}$, and Isaac Jesus da Silva$^{3}$%
-\thanks{$^{1}$Computer Science, Centro Universit\'ario FEI, S\~ao Bernardo do Campo, SP, Brazil
-        {\tt\small uniflbaptistella@fei.edu.br, unifmperes@fei.edu.br, unifrcampos@fei.edu.br}}%
-\thanks{$^{2}$Department of Computer Science, Centro Universit\'ario FEI
-        {\tt\small isaacjesus@fei.edu.br}}%
-\thanks{$^{3}$Department of Electrical Engineering, Centro Universit\'ario FEI
-        {\tt\small rbianchi@fei.edu.br}}%
-}
-
 \begin{document}
 
+\title{Deep Reinforcement Learning for Bipedal Locomotion of a Humanoid Robot in Simulation%
+% CAMERA-READY ONLY (funding, if any): uncomment and fill in
+% \thanks{Identify applicable funding agency here.}
+}
 
+% =====================================================================
+% SUBMISSION VERSION (double-blind): no names, no affiliations,
+% and no ordinal indicators (1st, 2nd, ...), as required by the CFP.
+% =====================================================================
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{\textit{Affiliation withheld for double-blind review}}
+}
+
+% =====================================================================
+% CAMERA-READY VERSION: replace the block above by this one.
+% Fill in department, organization, city, country and e-mail/ORCID.
+% (Keep ordinal indicators out of the names, as in the CFP.)
+% =====================================================================
+% \author{\IEEEauthorblockN{Letizia L. Baptistella}
+% \IEEEauthorblockA{\textit{dept. name of organization} \\
+% \textit{name of organization}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{Manuella F. Peres}
+% \IEEEauthorblockA{\textit{dept. name of organization} \\
+% \textit{name of organization}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{Rafaela A. de Campos}
+% \IEEEauthorblockA{\textit{dept. name of organization} \\
+% \textit{name of organization}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{Reinaldo A. C. Bianchi}
+% \IEEEauthorblockA{\textit{dept. name of organization} \\
+% \textit{name of organization}\\
+% City, Country \\
+% email address or ORCID}
+% \and
+% \IEEEauthorblockN{Isaac Jesus da Silva}
+% \IEEEauthorblockA{\textit{dept. name of organization} \\
+% \textit{name of organization}\\
+% City, Country \\
+% email address or ORCID}
+% }
 
 \maketitle
-\thispagestyle{empty}
-\pagestyle{empty}
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-Bipedal locomotion requires the coordination of many joints and the continuous maintenance of balance. For Atom, a humanoid robot developed by the RoboFEI team, the walking gait has so far been designed manually. This paper presents the first learned walking policy for a simulated model of Atom, trained with deep reinforcement learning as an alternative to manual gait design. The robot was modeled and integrated into the MuJoCo physics engine, and the Proximal Policy Optimization algorithm was applied through a Gymnasium-compatible environment. Reward functions targeting stability, forward displacement, and heading were iteratively refined and combined with a periodic gait reference, over which the policy learns residual corrections. In a deterministic evaluation, the selected policy reached the arrival region of a target placed 5 meters away without falling, in 17.43 seconds of simulated time, at an average progress speed of approximately 0.27 meters per second. These results show that the approach can produce target-directed walking for the simulated robot under the evaluated conditions, and provide a basis for further improvement of the walk in simulation.
-
-Index Terms— bipedal locomotion, humanoid robot, deep reinforcement learning, proximal policy optimization.        
+Bipedal locomotion requires the coordination of many joints and the continuous maintenance of balance. For Atom, a humanoid robot, the walking gait has so far been designed manually. This paper presents the first learned walking policy for a simulated model of Atom, trained with deep reinforcement learning as an alternative to manual gait design. The robot was modeled and integrated into the MuJoCo physics engine, and the Proximal Policy Optimization algorithm was applied through a Gymnasium-compatible environment. Reward functions targeting stability, forward displacement, and heading were iteratively refined and combined with a periodic gait reference, over which the policy learns residual corrections. In a deterministic evaluation, the selected policy reached the arrival region of a target placed 5 meters away without falling, in 17.43 seconds of simulated time, at an average progress speed of approximately 0.27 meters per second. These results show that the approach can produce target-directed walking for the simulated robot under the evaluated conditions, and provide a basis for further improvement of the walk in simulation.
 \end{abstract}
 
+\begin{IEEEkeywords}
+bipedal locomotion, humanoid robot, deep reinforcement learning, proximal policy optimization, residual policy
+\end{IEEEkeywords}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{INTRODUCTION}
+\section{Introduction}
 
 Bipedal locomotion is one of the most challenging problems in humanoid robotics, since it demands continuous dynamic balance over a very small support base. Humanoids spend a large part of the gait cycle on a single foot, which makes them intrinsically unstable, and small disturbances such as uneven ground or unexpected contacts may be enough to cause a fall \cite{c1}.
 
-Classical walking controllers based on the Zero Moment Point (ZMP) depend on accurate mathematical models and work best under controlled conditions \cite{c2}. In practice, small hardware changes demand frequent manual recalibration, and adapting to unforeseen disturbances is difficult \cite{c3}. For the RoboFEI Humanoid team, which competes in robot soccer, a large share of the effort available each semester is consumed by adjustments caused by hardware modifications instead of being directed to new capabilities. This motivates approaches that, once trained, do not depend on manual recalibration after every change in the system.
+Classical walking controllers based on the Zero Moment Point (ZMP) depend on accurate mathematical models and work best under controlled conditions \cite{c2}. In practice, small hardware changes demand frequent manual recalibration, and adapting to unforeseen disturbances is difficult \cite{c3}. In humanoid robot soccer, where hardware is frequently modified, a large share of the available development effort can be consumed by adjustments caused by these modifications instead of being directed to new capabilities. This motivates approaches that, once trained, do not depend on manual recalibration after every change in the system.
 
 Reinforcement learning (RL) is a natural alternative: the agent learns from interaction with the environment, adjusting its behavior from rewards without an explicit model of the system \cite{c4}. Humanoids such as Atom, however, have many degrees of freedom, so state and action spaces become continuous and high-dimensional, which rules out tabular methods. Deep RL addresses this by using neural networks as function approximators for policies and value functions \cite{c5}.
 
-The main objective of this work is to develop and evaluate a bipedal locomotion policy for the Atom robot using deep RL, specifically PPO \cite{c6}, trained and evaluated in the MuJoCo physics engine \cite{c7}. As a secondary objective, the work documents the modeling of Atom in MJCF (the MuJoCo model format) and its integration into a simulated environment, producing a reusable technical basis for future team projects. Transfer to the physical robot is outside the scope of this paper.
-
-\textbf{Contributions.} (i) A MuJoCo model of Atom with 20 actuated joints, exported from CAD; (ii) a Gymnasium-compatible training environment adapted from an existing infrastructure; (iii) a reward design and a reference-guided residual control strategy that, combined with PPO, led to a policy that reaches a target 5 m away in simulation without falling; and (iv) a checkpoint-preservation procedure that links each result to its execution conditions.
+The main objective of this work is to develop and evaluate a bipedal locomotion policy for the Atom robot using deep RL, specifically the Proximal Policy Optimization (PPO) \cite{c6}, trained and evaluated in the MuJoCo physics engine \cite{c7}. As a secondary objective, the work documents the modeling of Atom in MJCF (the MuJoCo model format) and its integration into a simulated environment, producing a reusable technical basis for future projects with the same platform. Transfer to the physical robot is outside the scope of this paper.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{RELATED WORK}
+\section{Related Work}
 
 \textbf{Deep RL for continuous control.} Value-based methods such as DQN handle discrete actions only, since maximizing the action-value function becomes intractable for continuous actions. Algorithms for continuous control include DDPG \cite{c5}, TD3 \cite{c8}, SAC \cite{c9} and PPO \cite{c6}. PPO limits policy changes through a clipped surrogate objective, which is especially relevant in bipedal locomotion, where small action variations can compromise stability. Heess et al.\ \cite{c10} showed that a distributed PPO variant yields good performance on high-dimensional continuous control with many-degree-of-freedom bodies, a profile similar to Atom's. Duan et al.\ \cite{c11} observed that small differences in training configuration can lead to very different results, which motivates recording all hyperparameters.
 
@@ -86,26 +93,28 @@ The main objective of this work is to develop and evaluate a bipedal locomotion 
 
 \textbf{Robot soccer.} Abreu et al.\ \cite{c13,c14} showed that walking and kicking can be learned with deep RL in the RoboCup 3D simulation environment, without hand-programmed motions. Maximo and Ribeiro \cite{c3} describe a ZMP walking controller used by a Brazilian team.
 
-\textbf{Infrastructure.} Our training infrastructure builds on the work of Gianzanti \cite{c15}, who studied PPO-based locomotion for the Darwin OP3 robot and released a Gymnasium/OpenAI Gym-compatible MuJoCo environment \cite{c16} and a training notebook.
+\textbf{Simulation environments.} Our training infrastructure builds on the work of Gianzanti \cite{c15}, who studied PPO-based locomotion for the Darwin OP3 robot and released a Gymnasium/OpenAI Gym-compatible MuJoCo environment \cite{c16} and a training notebook.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{METHODOLOGY}
+\section{Methodology}
 
 The methodology comprises robot modeling, integration with the simulator, definition of the locomotion task and iterative training with deep RL. Exploratory tests with other simulation infrastructures (e.g., RoboCup 3D) and robot models were familiarization activities and are distinct from the pipeline used to train the Atom policy.
 
 \subsection{Robot Model and Simulation}
 
-Atom's parts, designed by the mechanical team in Autodesk Fusion, were assembled in Onshape, where physical properties and joints were assigned. The model was exported to MJCF using the Onshape-to-Robot tool developed by the Rhoban team \cite{c17}. It has 20 actuated joints: 12 in the legs (hip, knee and ankle), six in the arms (shoulder and elbow) and two in the head (pan and tilt) (Fig.~\ref{fig:atom}). The export produced a \texttt{robot.xml} file (bodies, joints, geometries, actuators) and a \texttt{scene.xml} file (robot, ground and target). Collision meshes were merged and simplified. After export, joint names and directions, actuator--joint association and foot--ground interaction were verified, since inconsistencies in these properties compromise the interpretation of the learned actions.
+Atom's parts were designed in Autodesk Fusion and assembled in Onshape, where physical properties and joints were assigned.  Material densities and component properties were used to determine the masses and inertial parameters exported to the simulation model. 
 
-Position actuators were used, with command and force limits defined per joint. Actuator command limits should not be confused with the joints' mechanical limits, and the correspondence between simulated parameters and the real hardware remains a validation issue.
+The model was exported to MJCF using the Onshape-to-Robot tool developed by the Rhoban team \cite{c17}. It has 20 actuated joints: 12 in the legs (hip, knee and ankle), six in the arms (shoulder and elbow) and two in the head (pan and tilt) (Fig.~\ref{fig:atom}). The export produced a \texttt{robot.xml} file (bodies, joints, geometries, actuators) and a \texttt{scene.xml} file (robot, ground and target). Collision meshes were merged and simplified. After export, joint names and directions, actuator--joint association and foot--ground interaction were verified, since inconsistencies in these properties compromise the interpretation of the learned actions.
 
-\begin{figure}[t]
+\begin{figure}[!b]
 \centering
 \includegraphics[width=0.62\columnwidth]{fig_atom.png}
 \caption{The Atom humanoid model (20 actuated joints) in the MuJoCo simulation.}
 \label{fig:atom}
 \end{figure}
+
+Position actuators were used, with command and force limits defined per joint. Actuator command limits should not be confused with the joints' mechanical limits, and the correspondence between simulated parameters and the real hardware remains a validation issue.
 
 \subsection{Training Environment}
 
@@ -217,7 +226,7 @@ where $d_0$ and $d_T$ are the initial and final distances to the target and $T$ 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{RESULTS}
+\section{Results}
 
 The results comprise the integration of Atom into MuJoCo and a target-directed locomotion policy. The model incorporates the 20 actuated joints, the physical properties assigned to the components and position control, and the infrastructure supports the PPO interaction loop, checkpoint preservation and evaluation. Returns from earlier exploratory experiments are not compared with those of the selected policy, since they were obtained under different formulations and conditions. The analysis focuses on the history of the v18 refinement run and on the comparison of two locomotion executions.
 
@@ -262,25 +271,23 @@ Behavior was also followed by visual inspection in MuJoCo, considering trunk pos
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{DISCUSSION}
+\section{Discussion}
 
 \textbf{Reward and selection.} The refinement did not produce a monotonic evolution, which justifies preserving checkpoints rather than automatically using the last trained state. The accumulated return depends on several incentives and penalties and also on episode duration, so its maximum does not necessarily match the shortest arrival time or the best gait quality; long episodes can even correspond to an almost motionless robot. This agrees with the view that reward formulation is a central challenge in robotic RL \cite{c1}, and the results reinforce the need to evaluate it together with task-related metrics.
 
 \textbf{Role of the reference and residual control.} The periodic reference reduced the need to discover the temporal organization of the movements purely by exploration, and training the in-place gait created an intermediate stage before advancing to the target. The residual control kept the policy's action dependent on the observed state. The strategy should be described neither as manual reproduction of a gait nor as learning all movements from zero. Since no controlled ablation was performed, the observed gain cannot be attributed quantitatively to the reference, to the residual control or to a specific reward term; the result corresponds to the combination of the strategies.
 
-\textbf{Limitations.} The comparison between v2 and v18 uses complete system versions, including differences in environment and reward, and does not isolate the effect of updating network weights under identical training conditions; it does not imply a statistical comparison either. The 251 records correspond to policies evaluated during one refinement run, not to 251 independent tests of the selected policy, and the distance plot contains one deterministic episode per version. A robustness assessment would require varying initial conditions, target positions, disturbances and physical parameters. No quantitative comparison with the team's ZMP controller was made, so superiority in speed, robustness, energy consumption or match performance cannot be claimed. Transfer to the physical robot remains outside the scope: differences in mass, inertia, friction, backlash, delays and servo response may alter locomotion \cite{c12}. Domain randomization is a future possibility, not a technique applied here.
+\textbf{Limitations.} The comparison between v2 and v18 uses complete system versions, including differences in environment and reward, and does not isolate the effect of updating network weights under identical training conditions; it does not imply a statistical comparison either. The 251 records correspond to policies evaluated during one refinement run, not to 251 independent tests of the selected policy, and the distance plot contains one deterministic episode per version. A robustness assessment would require varying initial conditions, target positions, disturbances and physical parameters. No quantitative comparison with the ZMP walking controller currently used on the platform was made, so superiority in speed, robustness, energy consumption or match performance cannot be claimed. Transfer to the physical robot remains outside the scope: differences in mass, inertia, friction, backlash, delays and servo response may alter locomotion \cite{c12}. Domain randomization is a future possibility, not a technique applied here.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{CONCLUSIONS}
+\section{Conclusions}
 
-This paper presented a bipedal locomotion policy for the Atom humanoid robot, obtained with PPO in MuJoCo from a model exported from CAD, an adapted Gymnasium-compatible environment, iteratively refined rewards and a periodic gait reference with learned residual corrections. In the deterministic evaluation of the selected model, Atom reached the arrival region of a target 5~m away without falling in 17.43~s of simulated time, with an average progress speed of about 0.27~m/s. These results show that combining deep RL, motion references and residual control is a viable way to investigate Atom's bipedal locomotion in simulation under the evaluated conditions, and the modeling, training and evaluation infrastructure can support future RoboFEI research. Future work includes systematic evaluation under different initial conditions, robustness to external perturbations, quantitative gait-quality analysis, comparison with traditional controllers and sim-to-real transfer strategies.
-
+This paper presented a bipedal locomotion policy for the Atom humanoid robot, obtained with PPO in MuJoCo from a model exported from CAD, an adapted Gymnasium-compatible environment, iteratively refined rewards and a periodic gait reference with learned residual corrections. In the deterministic evaluation of the selected model, Atom reached the arrival region of a target 5~m away without falling in 17.43~s of simulated time, with an average progress speed of about 0.27~m/s. These results show that combining deep RL, motion references and residual control is a viable way to investigate Atom's bipedal locomotion in simulation under the evaluated conditions, and the modeling, training and evaluation infrastructure can support future research with the Atom platform. Future work includes systematic evaluation under different initial conditions, robustness to external perturbations, quantitative gait-quality analysis, comparison with traditional controllers and sim-to-real transfer strategies.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\begin{thebibliography}{99}
+\begin{thebibliography}{00}
 
 \bibitem{c1} J. Kober, J. A. Bagnell, and J. Peters, ``Reinforcement learning in robotics: A survey,'' \textit{Int. J. Robotics Research}, vol. 32, no. 11, pp. 1238--1274, 2013.
 \bibitem{c2} M. Vukobratovi\'c and B. Borovac, ``Zero-moment point---thirty five years of its life,'' \textit{Int. J. Humanoid Robotics}, vol. 1, no. 1, pp. 157--173, 2004.
@@ -301,8 +308,5 @@ This paper presented a bipedal locomotion policy for the Atom humanoid robot, ob
 \bibitem{c17} L. Gondry \textit{et al.}, ``Rhoban Football Club 2019 champion team paper,'' in \textit{RoboCup 2019}. Cham: Springer, 2019, pp. 491--503.
 
 \end{thebibliography}
-
-
-
 
 \end{document}
