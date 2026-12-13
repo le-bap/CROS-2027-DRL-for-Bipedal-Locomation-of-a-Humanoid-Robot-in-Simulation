@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.8)  12 DEC 2026 21:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.8)  12 DEC 2026 21:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -445,22 +445,22 @@ Underfull \hbox (badness 1635) in paragraph at lines 376--377
 File: walking_frame1.png Graphic file (type png)
 <use walking_frame1.png>
 Package pdftex.def Info: walking_frame1.png  used on input line 380.
-(pdftex.def)             Requested size: 80.64185pt x 94.74673pt.
+(pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
 <walking_frame2.png, id=38, 803.0pt x 943.525pt>
 File: walking_frame2.png Graphic file (type png)
 <use walking_frame2.png>
 Package pdftex.def Info: walking_frame2.png  used on input line 381.
-(pdftex.def)             Requested size: 80.64185pt x 94.74673pt.
+(pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
 <walking_frame3.png, id=39, 803.0pt x 943.525pt>
 File: walking_frame3.png Graphic file (type png)
 <use walking_frame3.png>
 Package pdftex.def Info: walking_frame3.png  used on input line 384.
-(pdftex.def)             Requested size: 80.64185pt x 94.74673pt.
+(pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
 <walking_frame4.png, id=40, 803.0pt x 943.525pt>
 File: walking_frame4.png Graphic file (type png)
 <use walking_frame4.png>
 Package pdftex.def Info: walking_frame4.png  used on input line 385.
-(pdftex.def)             Requested size: 80.64185pt x 94.74673pt.
+(pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
 [5 <./fig_distance.png (PNG copy)> <./walking_frame1.png (PNG copy)> <./walking
 _frame2.png (PNG copy)> <./walking_frame3.png (PNG copy)> <./walking_frame4.png
  (PNG copy)>]
@@ -553,7 +553,7 @@ fb></home/letizia/.miktex/texmfs/install/fonts/type1/urw/times/utmb8a.pfb></hom
 e/letizia/.miktex/texmfs/install/fonts/type1/urw/times/utmbi8a.pfb></home/letiz
 ia/.miktex/texmfs/install/fonts/type1/urw/times/utmr8a.pfb></home/letizia/.mikt
 ex/texmfs/install/fonts/type1/urw/times/utmri8a.pfb>
-Output written on root.pdf (6 pages, 4864240 bytes).
+Output written on root.pdf (6 pages, 4864236 bytes).
 PDF statistics:
  126 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
