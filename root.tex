@@ -13,22 +13,15 @@
 \begin{document}
 
 \title{Deep Reinforcement Learning for Bipedal Locomotion of a Humanoid Robot in Simulation%
-% CAMERA-READY ONLY (funding, if any): uncomment and fill in
-% \thanks{Identify applicable funding agency here.}
 }
 
-% =====================================================================
-% SUBMISSION VERSION (double-blind): no names, no affiliations,
-% and no ordinal indicators (1st, 2nd, ...), as required by the CFP.
-% =====================================================================
+
 \author{\IEEEauthorblockN{Anonymous Authors}
 \IEEEauthorblockA{\textit{Affiliation withheld for double-blind review}}
 }
 
 % =====================================================================
 % CAMERA-READY VERSION: replace the block above by this one.
-% Fill in department, organization, city, country and e-mail/ORCID.
-% (Keep ordinal indicators out of the names, as in the CFP.)
 % =====================================================================
 % \author{\IEEEauthorblockN{Letizia L. Baptistella}
 % \IEEEauthorblockA{\textit{dept. name of organization} \\
@@ -65,11 +58,11 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-Bipedal locomotion requires the coordination of many joints and the continuous maintenance of balance. For Atom, a humanoid robot, the walking gait has so far been designed manually. This paper presents the first learned walking policy for a simulated model of Atom, trained with deep reinforcement learning as an alternative to manual gait design. The robot was modeled and integrated into the MuJoCo physics engine, and the Proximal Policy Optimization algorithm was applied through a Gymnasium-compatible environment. Reward functions targeting stability, forward displacement, and heading were iteratively refined and combined with a periodic gait reference, over which the policy learns residual corrections. In a deterministic evaluation, the selected policy reached the arrival region of a target placed 5 meters away without falling, in 17.43 seconds of simulated time, at an average progress speed of approximately 0.27 meters per second. These results show that the approach can produce target-directed walking for the simulated robot under the evaluated conditions, and provide a basis for further improvement of the walk in simulation.
+Bipedal locomotion requires the coordination of many joints and the continuous maintenance of balance. The walking gait of the humanoid robot considered in this study has so far been designed manually. This paper presents the first learned walking policy for a simulated humanoid robot, trained with deep reinforcement learning as an alternative to manual gait design. The robot was modeled and integrated into the MuJoCo physics engine, and the Proximal Policy Optimization algorithm was applied through a Gymnasium-compatible environment. Reward functions targeting stability, forward displacement, and heading were iteratively refined and combined with a periodic gait reference, over which the policy learns residual corrections. In a deterministic evaluation, the selected policy reached the arrival region of a target placed 5 meters away without falling, in 17.43 seconds of simulated time, at an average progress speed of approximately 0.27 meters per second. These results show that the approach can produce target-directed walking for the simulated robot under the evaluated conditions, and provide a basis for further improvement of the walk in simulation.
 \end{abstract}
 
 \begin{IEEEkeywords}
-bipedal locomotion, humanoid robot, deep reinforcement learning, proximal policy optimization, residual policy
+Bipedal Locomotion, Humanoid Robot, Mobile Robotics \& Motion, Deep Reinforcement Learning, Path \& Task Planning
 \end{IEEEkeywords}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -79,46 +72,46 @@ Bipedal locomotion is one of the most challenging problems in humanoid robotics,
 
 Classical walking controllers based on the Zero Moment Point (ZMP) depend on accurate mathematical models and work best under controlled conditions \cite{c2}. In practice, small hardware changes demand frequent manual recalibration, and adapting to unforeseen disturbances is difficult \cite{c3}. In humanoid robot soccer, where hardware is frequently modified, a large share of the available development effort can be consumed by adjustments caused by these modifications instead of being directed to new capabilities. This motivates approaches that, once trained, do not depend on manual recalibration after every change in the system.
 
-Reinforcement learning (RL) is a natural alternative: the agent learns from interaction with the environment, adjusting its behavior from rewards without an explicit model of the system \cite{c4}. Humanoids such as Atom, however, have many degrees of freedom, so state and action spaces become continuous and high-dimensional, which rules out tabular methods. Deep RL addresses this by using neural networks as function approximators for policies and value functions \cite{c5}.
+Reinforcement learning (RL) is a natural alternative: the agent learns from interaction with the environment, adjusting its behavior from rewards without an explicit model of the system \cite{c4}. Humanoids robots, however, have many degrees of freedom, so state and action spaces become continuous and high-dimensional, which rules out tabular methods. Deep RL addresses this by using neural networks as function approximators for policies and value functions \cite{c5}.
 
-The main objective of this work is to develop and evaluate a bipedal locomotion policy for the Atom robot using deep RL, specifically the Proximal Policy Optimization (PPO) \cite{c6}, trained and evaluated in the MuJoCo physics engine \cite{c7}. As a secondary objective, the work documents the modeling of Atom in MJCF (the MuJoCo model format) and its integration into a simulated environment, producing a reusable technical basis for future projects with the same platform. Transfer to the physical robot is outside the scope of this paper.
+The main objective of this work is to develop and evaluate a bipedal locomotion policy for a humanoid robot using deep RL, specifically the Proximal Policy Optimization (PPO) \cite{c6}, trained and evaluated in the MuJoCo physics engine \cite{c7}. As a secondary objective, the work documents the modeling of the robot in MJCF (the MuJoCo model format) and its integration into a simulated environment, producing a reusable technical basis for future projects with the same platform.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Related Work}
 
-\textbf{Deep RL for continuous control.} Value-based methods such as DQN handle discrete actions only, since maximizing the action-value function becomes intractable for continuous actions. Algorithms for continuous control include DDPG \cite{c5}, TD3 \cite{c8}, SAC \cite{c9} and PPO \cite{c6}. PPO limits policy changes through a clipped surrogate objective, which is especially relevant in bipedal locomotion, where small action variations can compromise stability. Heess et al.\ \cite{c10} showed that a distributed PPO variant yields good performance on high-dimensional continuous control with many-degree-of-freedom bodies, a profile similar to Atom's. Duan et al.\ \cite{c11} observed that small differences in training configuration can lead to very different results, which motivates recording all hyperparameters.
+Deep reinforcement learning methods for continuous control include both value-based and policy-based approaches. Value-based methods such as DQN handle discrete actions only, since maximizing the action-value function becomes intractable for continuous actions. Algorithms for continuous control include DDPG \cite{c5}, TD3 \cite{c8}, SAC \cite{c9} and PPO \cite{c6}. PPO limits policy changes through a clipped surrogate objective, which is especially relevant in bipedal locomotion, where small action variations can compromise stability. Heess et al.\ \cite{c10} showed that a distributed PPO variant yields good performance on high-dimensional continuous control with many-degree-of-freedom bodies, a profile similar to the robot considered in this study. Duan et al.\ \cite{c11} observed that small differences in training configuration can lead to very different results, which motivates recording all hyperparameters.
 
-\textbf{Learned humanoid and legged locomotion.} Hwangbo et al.\ \cite{c12} reported learned locomotion on physical legged platforms, modeling actuators with neural networks rather than assuming ideal motors. Kober et al.\ \cite{c1} point out that reward design is itself a central challenge of RL in robotics, since a higher return may correspond to behaviors different from those intended by the designer.
+Learning-based approaches have also been applied to humanoid and legged locomotion. Hwangbo et al.\ \cite{c12} reported learned locomotion on physical legged platforms, modeling actuators with neural networks rather than assuming ideal motors. Kober et al.\ \cite{c1} point out that reward design is itself a central challenge of RL in robotics, since a higher return may correspond to behaviors different from those intended by the designer.
 
-\textbf{Robot soccer.} Abreu et al.\ \cite{c13,c14} showed that walking and kicking can be learned with deep RL in the RoboCup 3D simulation environment, without hand-programmed motions. Maximo and Ribeiro \cite{c3} describe a ZMP walking controller used by a Brazilian team.
+Several works have investigated the use of reinforcement learning in the robot soccer domain.  Abreu et al.\ \cite{c13,c14} showed that walking and kicking can be learned with deep RL in the RoboCup 3D simulation environment, without hand-programmed motions. Maximo and Ribeiro \cite{c3} describe a ZMP walking controller used by a Brazilian team.
 
-\textbf{Simulation environments.} Our training infrastructure builds on the work of Gianzanti \cite{c15}, who studied PPO-based locomotion for the Darwin OP3 robot and released a Gymnasium/OpenAI Gym-compatible MuJoCo environment \cite{c16} and a training notebook.
+Simulation environments provide another important foundation for learning-based locomotion research. Our training infrastructure builds on the work of Gianzanti \cite{c15}, who studied PPO-based locomotion for the Darwin OP3 robot and released a Gymnasium/OpenAI Gym-compatible MuJoCo environment \cite{c16} and a training notebook.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Methodology}
 
-The methodology comprises robot modeling, integration with the simulator, definition of the locomotion task and iterative training with deep RL. Exploratory tests with other simulation infrastructures (e.g., RoboCup 3D) and robot models were familiarization activities and are distinct from the pipeline used to train the Atom policy.
+The methodology comprises robot modeling, integration with the simulator, definition of the locomotion task and iterative training with deep RL. Exploratory tests with other simulation infrastructures (e.g., RoboCup 3D) and robot models were familiarization activities and are distinct from the pipeline used to train the locomotion policy.
 
 \subsection{Robot Model and Simulation}
 
-Atom's parts were designed in Autodesk Fusion and assembled in Onshape, where physical properties and joints were assigned.  Material densities and component properties were used to determine the masses and inertial parameters exported to the simulation model. 
+The robot's parts were designed in Autodesk Fusion and assembled in Onshape, where physical properties and joints were assigned.  Material densities and component properties were used to determine the masses and inertial parameters exported to the simulation model. 
 
-The model was exported to MJCF using the Onshape-to-Robot tool developed by the Rhoban team \cite{c17}. It has 20 actuated joints: 12 in the legs (hip, knee and ankle), six in the arms (shoulder and elbow) and two in the head (pan and tilt) (Fig.~\ref{fig:atom}). The export produced a \texttt{robot.xml} file (bodies, joints, geometries, actuators) and a \texttt{scene.xml} file (robot, ground and target). Collision meshes were merged and simplified. After export, joint names and directions, actuator--joint association and foot--ground interaction were verified, since inconsistencies in these properties compromise the interpretation of the learned actions.
+The model was exported to MJCF using the Onshape-to-Robot tool developed by the Rhoban team \cite{c17}. It has 20 actuated joints: 12 in the legs (hip, knee and ankle), six in the arms (shoulder and elbow) and two in the head (pan and tilt) (Fig.~\ref{fig:humanoid}). The export produced a \texttt{robot.xml} file (bodies, joints, geometries, actuators) and a \texttt{scene.xml} file (robot, ground and target). Collision meshes were merged and simplified. After export, joint names and directions, actuator--joint association and foot--ground interaction were verified, since inconsistencies in these properties compromise the interpretation of the learned actions.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.62\columnwidth]{atom-joints.png}
-\caption{The Atom humanoid model (20 actuated joints) in the MuJoCo simulation.}
-\label{fig:atom}
+\includegraphics[width=\columnwidth]{humanoid-joints.png}
+\caption{The humanoid model (20 actuated joints) in the MuJoCo simulation.}
+\label{fig:humanoid}
 \end{figure}
 
 Position actuators were used, with command and force limits defined per joint. Actuator command limits should not be confused with the joints' mechanical limits, and the correspondence between simulated parameters and the real hardware remains a validation issue.
 
 \subsection{Training Environment}
 
-The physical model is loaded directly through the MuJoCo Python interface and exposed to the agent as a Gymnasium environment (\texttt{Atom-v1}), whose \texttt{reset()} method restarts the episode and whose \texttt{step()} method applies an action, advances the simulation and returns the observation, the reward and the termination indicators. One environment collects training experience and another is used for periodic evaluation. The infrastructure of \cite{c15} was used as a starting point and adapted to Atom in model loading, observation space, joint control, reward function and episode termination criteria; mechanisms for visualization, hyperparameter search, training continuation and model registry were added. The environment is therefore an adaptation of the previous base, not an implementation written from scratch.
+The physical model is loaded directly through the MuJoCo Python interface and exposed to the agent as a Gymnasium environment (\texttt{Humanoid-v1}), whose \texttt{reset()} method restarts the episode and whose \texttt{step()} method applies an action, advances the simulation and returns the observation, the reward and the termination indicators. One environment collects training experience and another is used for periodic evaluation. The infrastructure of \cite{c15} was used as a starting point and adapted to the robot in model loading, observation space, joint control, reward function and episode termination criteria; mechanisms for visualization, hyperparameter search, training continuation and model registry were added. The environment is therefore an adaptation of the previous base, not an implementation written from scratch.
 
 \subsection{Observation and Action Spaces}
 
@@ -153,46 +146,86 @@ The action space has 20 continuous components normalized to $[-1,1]$, one per ac
 
 \subsection{Reward Function}
 
-The reward function was developed iteratively to balance target-directed displacement, postural stability, heading and gait characteristics. Its formulation evolved alongside the locomotion task, and the expressions below summarize different stages of this process rather than a single function maintained throughout all experiments.
+The reward function was progressively refined to encourage target-directed locomotion while maintaining postural stability and coordinated gait. Initial formulations rewarded forward displacement, posture and survival, while penalizing excessive actions and falls. The task was later reformulated around a fixed target, introducing distance progress, velocity alignment and penalties for deviations from the desired direction. Subsequent refinements incorporated gait characteristics, foot support, trunk projection and command smoothness.
 
-In the initial versions, the agent was encouraged to move forward along a fixed axis while maintaining an adequate posture and avoiding falls. One formulation recovered from the project history is
+The final reward is computed as
 
 \begin{equation}
-r_t = w_x \Delta x_t + b + w_s H_t
-      - w_a \lVert \mathbf{a}_t \rVert^2
-      - w_f \ind_{\text{fall}},
+r_t =
+\sum_{k \in \mathcal{K}} T_{k,t}
+- 390\,\mathbb{I}_{\mathrm{fall}}
++ 300\,\mathbb{I}_{\mathrm{target}},
+\label{eq:final_reward}
 \end{equation}
 
-where $\Delta x_t$ is the displacement along the considered axis, $b$ is a constant per-step reward, $H_t$ groups height and verticality measures, and $\mathbf{a}_t$ is the normalized action vector. The action penalty regularizes the commands and does not directly measure actuator torque or energy consumption. The fall indicator activates an additional penalty.
+where $\mathcal{K}$ is the set of active reward components and
+$T_{k,t}$ is the signed contribution of component $k$, including its
+weight. The fall penalty is applied when the robot is classified as
+fallen. The target bonus is granted when the robot reaches the target
+radius without falling, which also terminates the episode.
 
-The task was subsequently reformulated around a fixed target, allowing the reward to represent progress independently of a predefined forward axis. Let $\mathbf{p}_t$ denote the robot's horizontal position and $\mathbf{p}_g$ the target position. The desired direction, velocity component toward the target and distance reduction between consecutive states are defined as
+The final configuration combines target progress and velocity
+($w_{\mathrm{progress}}=62.0$ and
+$w_{\mathrm{target\ velocity}}=6.15$) with target alignment
+($w_{\mathrm{alignment}}=1.80$), path deviation
+($w_{\mathrm{path}}=20.0$), and lateral drift
+($w_{\mathrm{lateral}}=2.50$). Gait-related terms include reference
+tracking ($w_{\mathrm{reference}}=0.38$), gait pose
+($w_{\mathrm{gait\ pose}}=3.20$), gait-forward motion
+($w_{\mathrm{gait\ forward}}=4.40$), foot support
+($w_{\mathrm{support}}=0.26$), and swing lift
+($w_{\mathrm{swing}}=0.55$). Postural terms include upright posture
+($w_{\mathrm{upright}}=0.46$), forward lean
+($w_{\mathrm{lean}}=32.0$), and body projection
+($w_{\mathrm{projection}}=125.0$). Control regularization is provided
+by action and control smoothness terms, weighted by 0.018 and 0.010,
+respectively.
 
-\begin{align}
-\mathbf{e}_t &=
-\frac{\mathbf{p}_g - \mathbf{p}_t}
-{\lVert \mathbf{p}_g - \mathbf{p}_t \rVert}, \\
-v_t^g &= \mathbf{v}_t^{\top}\mathbf{e}_t, \\
-\Delta d_t &= d_{t-1} - d_t,
-\qquad
-d_t = \lVert \mathbf{p}_g - \mathbf{p}_t \rVert,
-\end{align}
+The implementation also includes penalties for premature foot
+lifting, hard landing, heading error and outward lateral velocity:
 
-where $\mathbf{v}_t$ is the robot's horizontal velocity. This formulation provides information about movement toward the target rather than rewarding displacement along a fixed direction.
+\begin{equation}
+\begin{aligned}
+T_t^{\mathrm{extra}} ={}&
+-0.30 P_t^{\mathrm{premature\ lift}} \\
+&-0.30
+\left[
+\min\left(
+\frac{\max(0,v_t^{\mathrm{land}}-0.10)}{0.30},1
+\right)
+\right]^2 \\
+&-0.8 E_t^{\mathrm{heading}}
+-0.8 P_t^{\mathrm{outward}},
+\end{aligned}
+\label{eq:additional_penalties}
+\end{equation}
 
-Further target-oriented versions investigated incentives for progress and penalties related to knee configuration and body orientation. Subsequent refinements considered alignment with the target, lateral deviation, velocity, trunk projection, foot support and command smoothness. These components can be represented in a grouped form as
+where $v_t^{\mathrm{land}}$ is the downward foot velocity at touchdown.
+These penalties are included in the sum in
+Equation~\ref{eq:final_reward}.
 
-\begin{align}
-r_t ={}& b
-+ \sum_i w_i R_i(\mathbf{s}_t,\mathbf{a}_t)
-- \sum_j \beta_j P_j(\mathbf{s}_t,\mathbf{a}_t)
-\nonumber\\
-&+ B_g \ind_{\text{arrival}}
--F \ind_{\text{fall}},
-\end{align}
+A key feature of the final configuration is the modulation of
+positive movement rewards according to balance quality. The
+balance-dependent factor is defined as
 
-where $R_i$ and $P_j$ denote reward and penalty terms, respectively. The weights and exact components varied according to the environment version used in each experiment; therefore, this expression summarizes the design strategy and should not be interpreted as the exact final reward equation for every checkpoint.
+\begin{equation}
+Q_t =
+Q_t^{\mathrm{posture}}
+Q_t^{\mathrm{lean}}
+Q_t^{\mathrm{support}},
+\label{eq:balance_factor}
+\end{equation}
 
-Additional exploratory refinements investigated penalties for excessive trunk inclination, forward body projection beyond the feet, trajectory deviation and rotation relative to the target. Measurements of vertical foot velocity at landing and continuous support time were also used to formulate penalties for fast landings and abrupt lifting of the opposite leg before an initial 40~ms support interval. These terms act as learning incentives, not mechanical constraints or guarantees of dynamic stability.
+where the factors represent posture, forward inclination and body
+support. Positive velocity and progress contributions are scaled by
+this factor, whereas negative contributions are preserved. Other
+positive movement terms are also modulated by movement quality and
+forward motion. The desired walking speed is set to
+$0.35\,\mathrm{m/s}$; deviations from this value are penalized, while
+the balance-dependent modulation discourages fast movement under
+poor posture or support conditions. Thus, the reward combines target
+progress, gait coordination and postural quality rather than simply
+maximizing forward speed.
 
 \subsection{Gait Reference and Residual Control}
 
@@ -251,9 +284,10 @@ A temporal filter is then applied to smooth the commands before they are sent to
 where $\alpha$ controls the rate at which the command approaches the desired value.
 
 This strategy constitutes reference-guided residual control: the periodic gait provides part of the movement structure, while the PPO-trained policy learns state-dependent corrections through interaction with the simulator. Thus, the locomotion policy is learned through deep reinforcement learning, although the gait pattern itself is not discovered entirely from scratch. Furthermore, scheduled support intervals do not guarantee that physical foot contacts occur at the planned phases, since the effective support sequence also depends on the simulated dynamics and the corrections produced by the policy.
+
 \subsection{PPO Training}
 
-Training uses the Stable-Baselines3 implementation of PPO with an \texttt{MlpPolicy} in an actor--critic arrangement, on PyTorch with optional CUDA processing. In the checkpoint adopted as basis for the recent refinements, each network has two hidden layers of 64 neurons with Tanh activation, taking 62 inputs; the policy outputs 20 actions and the value network a scalar. Training actions are sampled from the policy distribution, whereas periodic evaluations use deterministic actions. Exploratory experiments with different hyperparameters and Optuna searches were carried out; new experiments could then be initialized from the weights of reference policies by continuing training. Table~\ref{tab:hp} lists the parameters identified in the base checkpoint. Refinement stages used reduced learning rates, including $10^{-5}$ and $5\times10^{-6}$, to limit changes to previously trained policies.
+Training uses the Stable-Baselines3 implementation of PPO with an \texttt{MlpPolicy} in an actor--critic arrangement, on PyTorch with optional CUDA processing. In the adopted Final policy, each network has two hidden layers of 64 neurons with Tanh activation, taking 62 inputs; the policy outputs 20 actions and the value network a scalar. Training actions are sampled from the policy distribution, whereas periodic evaluations use deterministic actions. Exploratory experiments with different hyperparameters and Optuna searches were carried out. New experiments could then be initialized from the weights of reference policies by continuing training. Table~\ref{tab:hp} lists the parameters identified in the Final policy. Refinement stages used reduced learning rates, including $10^{-5}$ and $5\times10^{-6}$, to limit changes to previously trained policies.
 
 \begin{table}[t]
 \caption{Configuration of the base checkpoint}
@@ -264,9 +298,9 @@ Training uses the Stable-Baselines3 implementation of PPO with an \texttt{MlpPol
 \toprule
 Parameter & Value & Parameter & Value \\
 \midrule
-Policy & MlpPolicy & \texttt{n\_epochs} & 10 \\
-Hidden layers & $64, 64$ & $\gamma$ & 0.98 \\
-Activation & Tanh & $\lambda_{\text{GAE}}$ & 0.95 \\
+Policy & MlpPolicy & \texttt{n\_epochs} & 5 \\
+Hidden layers & $64, 64$ & $\gamma$ & 0.995 \\
+Activation & Tanh & $\lambda_{\text{GAE}}$ & 0.98 \\
 Observations & 62 & Entropy coef. & 0.0 \\
 Actions & 20 & Learning rate & $10^{-5}$ \\
 \texttt{n\_steps} & 512 & \texttt{batch\_size} & 64 \\
@@ -278,44 +312,47 @@ Actions & 20 & Learning rate & $10^{-5}$ \\
 
 Each agent action corresponds to five physics steps of 2~ms, i.e., one interaction every 10~ms; the 60~s simulation limit thus corresponds to 6{,}000 interactions per episode. Arrival is recognized when the horizontal distance to the target is below 0.30~m and the fall criteria are not met. Episodes terminate on arrival or fall and are truncated at the time limit. Fall detection considers height, verticality and excessive trunk inclination, not merely contact of body parts with the ground.
 
-Periodic evaluations used deterministic actions (in different attempts, five episodes per evaluation), recording returns and durations. The automatic mechanism keeps the checkpoint with the highest mean evaluation return, complemented by visual inspection in MuJoCo (progressive lean, lateral drift, abrupt steps, inadequate support changes). Accumulated reward was not considered sufficient to characterize gait quality, and returns from different formulations are not on a common scale. For the final selection, the criterion was arrival without falling together with the average progress speed
+During training, a separate environment was used for periodic evaluations with deterministic actions: a single episode, starting 5~m from the target, was run every 10{,}000 training steps, recording the return, duration, outcome, progress toward the target, trunk verticality and lateral deviation from the straight path. The training framework automatically stores the checkpoint with the highest evaluation return, but accumulated reward was not considered sufficient to characterize gait quality. The final policy was therefore selected among the evaluated checkpoints as the one with arrival at the target without falling and the highest average progress speed
 \begin{equation}
 \bar{v}_{\text{prog}} = \frac{d_0 - d_T}{T},
 \end{equation}
-where $d_0$ and $d_T$ are the initial and final distances to the target and $T$ is the simulated episode time (including the start-up). Selected attempts were preserved as protected copies containing the checkpoint and, when available, parameters, logs, plots and an environment snapshot (environment code and MuJoCo model files), which separates preserving the network weights from preserving the execution conditions.
-
+where $d_0$ and $d_T$ are the initial and final distances to the target and $T$ is the simulated episode time (including the start-up). Visual inspection in MuJoCo (progressive lean, lateral drift, abrupt steps, inadequate support changes) complemented this criterion. The selected checkpoint was preserved together with its parameters, logs, plots and an environment snapshot (environment code and MuJoCo model files), which separates preserving the network weights from preserving the execution conditions.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Results}
-The results focus on the target-directed locomotion behavior obtained with the Atom model in MuJoCo. The evaluation considers the history of the v18 refinement run and the comparison between two locomotion policies. Returns from earlier exploratory experiments are not compared with those of the selected policy, since they were obtained under different formulations and conditions.
+\label{sec:results}
+
+The results focus on the target-directed locomotion behavior obtained with the humanoid robot model in MuJoCo. The evaluation considers the history of the final refinement run, the displacement of the selected policy toward the target and, for reference, a comparison with an intermediate policy obtained earlier in the project. Returns from earlier exploratory experiments are not compared with those of the selected policy, since they were obtained under different formulations and conditions.
 
 \subsection{Reward During Refinement}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_reward.png}
-\caption{Evaluation returns during the v18 refinement run, based on 251 TensorBoard records. The dark curve represents the ten-evaluation moving average. The star marks the policy selected based on average progress speed among evaluations that reached the target without falling.}
+\caption{Evaluation returns during the final refinement run, based on 251 TensorBoard records, each corresponding to a single deterministic episode. The dark curve represents the ten-evaluation moving average. The star marks the policy selected based on average progress speed among evaluations that reached the target without falling.}
 \label{fig:reward}
 \end{figure}
 
-The v18 refinement run resumed training from a previously learned policy. As shown in Fig.~\ref{fig:reward}, the evaluation history starts at approximately 17.3 million accumulated steps rather than at the beginning of training. The 251 evaluation records exhibit considerable fluctuations, including negative returns followed by periods of recovery. The moving average over ten evaluations provides a clearer view of these variations, but it should not be interpreted as evidence of stable convergence.
+The final refinement run resumed training from a previously learned policy. As shown in Fig.~\ref{fig:reward}, the evaluation history starts at approximately 17.3 million accumulated steps rather than at the beginning of training. Each point corresponds to a single deterministic episode evaluated every 10{,}000 training steps, and the 251 records exhibit considerable fluctuations, including negative returns followed by periods of recovery. The moving average over ten evaluations provides a clearer view of these variations, but it should not be interpreted as evidence of stable convergence.
 
-The checkpoint retained for the locomotion evaluation was saved at 18{,}975{,}000 accumulated steps, with an evaluation return of approximately 13{,}969.21. However, this was not necessarily the checkpoint with the highest return. As indicated by the star in Fig.~\ref{fig:reward}, policy selection considered task-level performance, prioritizing successful arrival at the target without falling and higher average progress speed. Thus, maximizing the accumulated reward alone was not sufficient to identify the most suitable policy for the locomotion task.
+The checkpoint retained for the locomotion evaluation was saved at 18{,}975{,}000 accumulated steps, with an evaluation return of approximately 13{,}969.21. However, this was not the checkpoint with the highest return: the highest evaluation return of the run (16{,}976.32) occurred at 19{,}665{,}000 steps. As indicated by the star in Fig.~\ref{fig:reward}, policy selection considered task-level performance, prioritizing successful arrival at the target without falling and higher average progress speed. Moreover, the last checkpoint of the run (19.8 million steps) fell after 21.06~s in its evaluation. Thus, maximizing the accumulated reward alone, or adopting the final training state, was not sufficient to obtain the most suitable policy for the locomotion task.
 
 \subsection{Displacement to the Target}
 
-Fig.~\ref{fig:dist} compares the horizontal distance to the target over simulated time for the intermediate policy (v2) and the selected policy (v18). Both evaluations started at an initial distance of 5~m. Each curve corresponds to one deterministic episode using the respective checkpoint and its saved environment, with the distance recorded at every control step.
+For reference, the selected policy (hereafter, the final policy) is compared with an intermediate policy obtained earlier in the project. Both were trained with PPO on the same robot model and task, with the same gait reference and residual control. The final configuration differs in a speed-oriented reward mode (desired speed of 0.35~m/s, larger speed-related weights, and positive per-step bonuses scaled by balance and speed quality), in additional penalties for premature foot lifting, hard landing, heading error and outward lateral velocity, and in more conservative PPO settings (learning rate reduced from $3\times10^{-5}$ to $10^{-5}$, and five instead of ten epochs per update). Returns from the two formulations are not on a common scale and are therefore not compared.
+
+Fig.~\ref{fig:dist} shows the horizontal distance to the target over simulated time for both policies. Both evaluations started at an initial distance of 5~m. Each curve corresponds to one deterministic episode using the respective checkpoint and its saved environment, with the distance recorded at every control step.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_distance.png}
-\caption{Horizontal distance to the target in one deterministic episode per policy. The intermediate policy (v2) ends in a fall at 24.84~s, with 2.43~m remaining, whereas the selected policy (v18) reaches the arrival region (0.30~m) at 17.43~s without falling.}
+\caption{Horizontal distance to the target in one deterministic episode per policy. The intermediate policy ends in a fall at 24.84~s, with 2.43~m remaining, whereas the final policy reaches the arrival region (0.30~m) at 17.43~s without falling.}
 \label{fig:dist}
 \end{figure}
 
-The intermediate policy reduced the initial distance by approximately 2.57~m before falling at 24.84~s, with about 2.43~m remaining. Although it made progress toward the target, it did not complete the task. In contrast, v18 reached a distance of approximately 0.299~m after 17.43~s without falling, satisfying the arrival condition and reducing the distance by approximately 4.701~m.
+The final policy reached a distance of approximately 0.299~m after 17.43~s without falling, satisfying the arrival condition and reducing the distance by approximately 4.701~m. Its average progress speed was $\bar{v}_{\text{prog}}=0.2697$~m/s, rounded to 0.27~m/s. This value represents the average reduction in horizontal distance to the target over the episode duration, including the start-up period. Although the reward configuration specified a desired speed of 0.35~m/s, this value was not achieved as the average progress speed in the evaluated episode. For reference, the manually designed gait of the physical platform walks at approximately 0.10~m/s, which is discussed in Section~\ref{sec:discussion}, together with the limits of this comparison.
 
-For v18, the average progress speed was $\bar{v}_{\text{prog}}=0.2697$~m/s, rounded to 0.27~m/s. This value represents the average reduction in horizontal distance to the target over the episode duration, including the start-up period. Although the reward configuration specified a desired speed of 0.35~m/s, this value was not achieved as the average progress speed in the evaluated episode. The main results are summarized in Table~\ref{tab:res}.
+The intermediate policy, in contrast, reduced the initial distance by approximately 2.57~m before falling at 24.84~s, with about 2.43~m remaining. Although it made progress toward the target, it did not complete the task. The main results are summarized in Table~\ref{tab:res}.
 
 \begin{table}[t]
 \caption{Deterministic episode results (initial distance 5~m)}
@@ -324,7 +361,7 @@ For v18, the average progress speed was $\bar{v}_{\text{prog}}=0.2697$~m/s, roun
 \small
 \begin{tabular}{lcc}
 \toprule
- & v2 (intermediate) & v18 (selected) \\
+ & Intermediate policy & Final policy \\
 \midrule
 Outcome & Fall & Arrival \\
 Time (s) & 24.84 & 17.43 \\
@@ -336,25 +373,37 @@ Avg.\ progress speed (m/s) & -- & 0.27 \\
 \end{table}
 
 \subsection{Qualitative Analysis}
-The locomotion behavior was also qualitatively assessed through visual inspection in MuJoCo, focusing on trunk posture, joint motion, foot contacts and continuity of movement. In the evaluated episode, the v18 policy maintained locomotion until reaching the target without falling, demonstrating task completion under the evaluated simulation conditions. However, visual inspection and the distance measurements do not provide quantitative assessments of gait symmetry, motion smoothness, energy efficiency or support-phase regularity.
+The locomotion behavior was also qualitatively assessed through visual inspection in MuJoCo, focusing on trunk posture, joint motion, foot contacts and continuity of movement. In the evaluated episode, the final policy maintained locomotion until reaching the target without falling, demonstrating task completion under the evaluated simulation conditions (Fig.~\ref{fig:frames}). The trunk remained close to vertical throughout the episode (minimum verticality index of 0.98), and the maximum lateral deviation from the straight line to the target was approximately 0.24~m. However, visual inspection and these measurements do not provide quantitative assessments of gait symmetry, motion smoothness, energy efficiency or support-phase regularity.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.32\columnwidth]{walking_frame1.png}\hspace{4mm}
+\includegraphics[width=0.32\columnwidth]{walking_frame2.png}
+
+\vspace{2mm}
+\includegraphics[width=0.32\columnwidth]{walking_frame3.png}\hspace{4mm}
+\includegraphics[width=0.32\columnwidth]{walking_frame4.png}
+\caption{Sequential frames (left to right, top to bottom) of the deterministic evaluation episode of the final policy, walking toward the target.}
+\label{fig:frames}
+\end{figure}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion}
+\label{sec:discussion}
 
-\textbf{Reward and selection.}
-The refinement process did not exhibit a monotonic increase in evaluation returns, supporting the use of checkpoint selection rather than automatically adopting the final training state. Since the accumulated return combines multiple incentives and penalties and may also depend on episode duration, its maximum does not necessarily correspond to the fastest arrival or the most suitable locomotion behavior. In particular, long episodes may result from limited displacement rather than effective walking. This highlights the importance of reward formulation in robotic reinforcement learning \cite{c1} and reinforces the need to assess learned policies using task-related metrics in addition to accumulated return.
+The refinement results highlight the importance of reward design and checkpoint selection. Evaluation returns did not increase monotonically, and the last checkpoint of the run fell in its own evaluation (Section~\ref{sec:results}), so a checkpoint was selected instead of adopting the final training state. Since the accumulated return mixes several incentives and penalties, its maximum does not necessarily correspond to the fastest arrival or the best gait, which reinforces the need for task-related metrics \cite{c1}.
 
-\textbf{Role of the reference and residual control.}
-The periodic gait reference provided an initial temporal structure for the movements, reducing the need to discover the entire walking pattern through exploration. Training the in-place gait also established an intermediate stage before target-directed locomotion. Meanwhile, residual control allowed the policy to adjust the reference-based commands according to the observed state. Therefore, the approach should be understood neither as the manual reproduction of a fixed gait nor as learning locomotion entirely from scratch. Since no controlled ablation was performed, the individual contributions of the reference, residual control and reward components cannot be quantified. The observed behavior results from their combined use.
+The periodic gait reference gave the movements an initial temporal structure, reducing the exploration needed to discover walking, while residual control let the policy adjust the commands to the observed state. The approach is therefore neither the reproduction of a fixed gait nor learning from scratch. As no ablation was performed, the individual contributions of the reference, residual control and reward terms cannot be quantified.
 
-\textbf{Limitations.}
-The comparison between v2 and v18 involves complete system versions, including differences in their saved environments and reward formulations. Therefore, it does not isolate the effect of network updates under identical training conditions or support a statistical comparison between policies. The 251 records correspond to evaluations conducted during a single refinement run, rather than 251 independent tests of the selected policy, while the distance plot presents only one deterministic episode per version. A broader robustness assessment would require varying initial conditions, target positions, disturbances and physical parameters.
+The manually designed gait of the physical robot walks at approximately 0.10~m/s, whereas the final policy reached 0.27~m/s in simulation. These values are not directly comparable: one refers to the physical platform, the other to a single simulated episode that includes the start-up period and ignores hardware effects such as actuator response, backlash and real ground contact. They only indicate that, in simulation, the learned gait is not limited to the speed of the manual gait.
 
-Furthermore, no quantitative comparison with the ZMP-based walking controller currently used on the platform was performed. Consequently, superiority in terms of speed, robustness, energy consumption or match performance cannot be claimed. Transfer to the physical robot also remains outside the scope of this study, since differences in mass, inertia, friction, mechanical backlash, control delays and servo response may affect locomotion \cite{c12}. Domain randomization could be investigated in future work, but was not applied in the present study.
+Several limitations apply. The intermediate and final policies are complete system versions with different environments and reward formulations, so their comparison does not isolate a single factor. The 251 records come from a single refinement run, only one deterministic episode per policy is reported, and the final checkpoint was selected among single-episode evaluations of the same task, so the result may be optimistic. A robustness assessment would require varying initial conditions, targets, disturbances and physical parameters. No controlled comparison with the manually designed ZMP-based controller was made, so superiority in speed, robustness, energy consumption or match performance cannot be claimed. Transfer to the physical robot is also outside the scope of this study, since mass, inertia, friction, backlash, control delays and servo response may affect locomotion \cite{c12}; domain randomization was not applied and is left for future work.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusions}
 
-This paper presented a deep reinforcement learning approach for bipedal locomotion of the Atom humanoid robot in MuJoCo. The proposed framework integrates a CAD-derived robot model, a Gymnasium-compatible environment, PPO-based training, iteratively refined reward functions and a periodic gait reference with learned residual corrections. This infrastructure provides a basis for developing and evaluating learning-based locomotion strategies for the Atom platform.
+This paper presented a deep reinforcement learning approach for bipedal locomotion of the humanoid robot in MuJoCo. The proposed framework integrates a CAD-derived robot model, a Gymnasium-compatible environment, PPO-based training, iteratively refined reward functions and a periodic gait reference with learned residual corrections. This infrastructure provides a basis for developing and evaluating learning-based locomotion strategies for the considered humanoid platform.
 
 In one deterministic evaluation, the selected policy reached the arrival region of a target initially 5~m away without falling, in 17.43~s of simulated time, achieving an average progress speed of approximately 0.27~m/s. This result demonstrates the feasibility of the combined reference-based and learning-based approach for the target-directed locomotion task under the evaluated simulation conditions. However, the limited number of evaluation episodes does not allow conclusions about generalization or robustness across different scenarios.
 
