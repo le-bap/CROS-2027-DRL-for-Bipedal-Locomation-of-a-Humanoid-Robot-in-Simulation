@@ -8,6 +8,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
 \newcommand{\ind}{\mathbf{1}}
 
 \begin{document}
@@ -373,7 +374,7 @@ Avg.\ progress speed (m/s) & -- & 0.27 \\
 \end{table}
 
 \subsection{Qualitative Analysis}
-The locomotion behavior was also qualitatively assessed through visual inspection in MuJoCo, focusing on trunk posture, joint motion, foot contacts and continuity of movement. In the evaluated episode, the final policy maintained locomotion until reaching the target without falling, demonstrating task completion under the evaluated simulation conditions (Fig.~\ref{fig:frames}). The trunk remained close to vertical throughout the episode (minimum verticality index of 0.98), and the maximum lateral deviation from the straight line to the target was approximately 0.24~m. However, visual inspection and these measurements do not provide quantitative assessments of gait symmetry, motion smoothness, energy efficiency or support-phase regularity.
+The locomotion behavior was also qualitatively assessed through visual inspection in MuJoCo, focusing on trunk posture, joint motion, foot contacts and continuity of movement. In the evaluated episode, the final policy maintained locomotion until reaching the target without falling, demonstrating task completion under the evaluated simulation conditions (Fig.~\ref{fig:frames}). The trunk remained close to vertical throughout the episode (minimum verticality index of 0.98), and the maximum lateral deviation from the straight line to the target was approximately 0.24~m. However, visual inspection and these measurements do not provide quantitative assessments of gait symmetry, motion smoothness, energy efficiency or support-phase regularity. A complete demonstration video of the robot walking is available \href{https://drive.google.com/file/d/1tywcXrJYAC9TnLtlqwLPaThaJeaoOZo8/view?usp=sharing}{here}.
 
 \begin{figure}[!t]
 \centering

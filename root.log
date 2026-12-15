@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.8)  12 DEC 2026 21:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 19:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -268,41 +268,173 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count306
 \@thisrulewidth=\dimen197
 )
+(/home/letizia/.miktex/texmfs/install/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
+
+(/home/letizia/.miktex/texmfs/install/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+)
+(/home/letizia/.miktex/texmfs/install/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/home/letizia/.miktex/texmfs/install/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/home/letizia/.miktex/texmfs/install/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(/home/letizia/.miktex/texmfs/install/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/home/letizia/.miktex/texmfs/install/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/home/letizia/.miktex/texmfs/install/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(/home/letizia/.miktex/texmfs/install/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/home/letizia/.miktex/texmfs/install/tex/latex/nameref/nameref.sty
+Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
+
+(/home/letizia/.miktex/texmfs/install/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/home/letizia/.miktex/texmfs/install/tex/generic/gettitlestring/gettitlestring
+.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+ (/home/letizia/.miktex/texmfs/install/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+))
+\c@section@level=\count307
+) (/home/letizia/.miktex/texmfs/install/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count308
+)
+(/home/letizia/.miktex/texmfs/install/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen198
+\Hy@linkcounter=\count309
+\Hy@pagecounter=\count310
+
+(/home/letizia/.miktex/texmfs/install/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/home/letizia/.miktex/texmfs/install/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count311
+
+(/home/letizia/.miktex/texmfs/install/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4198.
+Package hyperref Info: Link nesting OFF on input line 4203.
+Package hyperref Info: Hyper index ON on input line 4206.
+Package hyperref Info: Plain pages OFF on input line 4213.
+Package hyperref Info: Backreferencing OFF on input line 4218.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4465.
+\c@Hy@tempcnt=\count312
+
+(/home/letizia/.miktex/texmfs/install/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen199
+
+(/home/letizia/.miktex/texmfs/install/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/home/letizia/.miktex/texmfs/install/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count313
+\Field@Width=\dimen256
+\Fld@charsize=\dimen257
+Package hyperref Info: Hyper figures OFF on input line 6093.
+Package hyperref Info: Link nesting OFF on input line 6098.
+Package hyperref Info: Hyper index ON on input line 6101.
+Package hyperref Info: backreferencing OFF on input line 6108.
+Package hyperref Info: Link coloring OFF on input line 6113.
+Package hyperref Info: Link coloring with OCG OFF on input line 6118.
+Package hyperref Info: PDF/A mode OFF on input line 6123.
+\Hy@abspage=\count314
+\c@Item=\count315
+\c@Hfootnote=\count316
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/home/letizia/.miktex/texmfs/install/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-12-01 v7.01u Hyperref driver for pdfTeX
+\Fld@listcount=\count317
+\c@bookmark@seq@number=\count318
+
+(/home/letizia/.miktex/texmfs/install/tex/latex/rerunfilecheck/rerunfilecheck.s
+ty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(/home/letizia/.miktex/texmfs/install/tex/generic/uniquecounter/uniquecounter.s
+ty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip56
+)
 (/home/letizia/.miktex/texmfs/install/tex/latex/l3kernel/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count307
+\l__color_backend_stack_int=\count319
 )
 (root.aux)
 \openout1 = `root.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
 
 -- Lines per column: 56 (exact).
 (/home/letizia/.miktex/texmfs/install/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count308
-\scratchdimen=\dimen198
+\scratchcounter=\count320
+\scratchdimen=\dimen258
 \scratchbox=\box57
-\nofMPsegments=\count309
-\nofMParguments=\count310
+\nofMPsegments=\count321
+\nofMParguments=\count322
 \everyMPshowfont=\toks24
-\MPscratchCnt=\count311
-\MPscratchDim=\dimen199
-\MPnumerator=\count312
-\makeMPintoPDFobject=\count313
+\MPscratchCnt=\count323
+\MPscratchDim=\dimen259
+\MPnumerator=\count324
+\makeMPintoPDFobject=\count325
 \everyMPtoPDFconversion=\toks25
 )
 (/home/letizia/.miktex/texmfs/install/tex/latex/epstopdf-pkg/epstopdf-base.sty
@@ -313,202 +445,82 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 (/home/letizia/.miktex/texmfs/install/tex/latex/00miktex/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Underfull \hbox (badness 1681) in paragraph at lines 85--86
-[]\OT1/ptm/m/n/10 Learning-based approaches have also been applied to
- []
+Package hyperref Info: Link coloring OFF on input line 14.
 
+(root.out) (root.out)
+\@outlinefile=\write3
+\openout3 = `root.out'.
 
-Underfull \hbox (badness 1533) in paragraph at lines 85--86
-\OT1/ptm/m/n/10 humanoid and legged locomotion. Hwangbo et al. [12]
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 89--90
-[]\OT1/ptm/m/n/10 Simulation environments provide another important
- []
-
-
-Underfull \hbox (badness 3158) in paragraph at lines 89--90
-\OT1/ptm/m/n/10 foundation for learning-based locomotion research. Our
- []
-
-[1{/home/letizia/.miktex/texmfs/data/fonts/map/pdftex/pdftex.map}{/home/letizia
-/.miktex/texmfs/install/fonts/enc/dvips/base/8r.enc}
+ [1{/home/letizia/.miktex/texmfs/data/fonts/map/pdftex/pdftex.map}{/home/letizi
+a/.miktex/texmfs/install/fonts/enc/dvips/base/8r.enc}
 
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-01.
+02.
 
 (/home/letizia/.miktex/texmfs/install/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-<humanoid-joints.png, id=9, 1250.6725pt x 1029.8475pt>
+<humanoid-joints.png, id=117, 1250.6725pt x 1029.8475pt>
 File: humanoid-joints.png Graphic file (type png)
 <use humanoid-joints.png>
-Package pdftex.def Info: humanoid-joints.png  used on input line 105.
+Package pdftex.def Info: humanoid-joints.png  used on input line 106.
 (pdftex.def)             Requested size: 252.0pt x 207.50584pt.
 
-Underfull \hbox (badness 1603) in paragraph at lines 114--115
-\OT1/ptm/m/n/10 environment (\OT1/pcr/m/n/10 Humanoid-v1\OT1/ptm/m/n/10 ), whos
-e \OT1/pcr/m/n/10 reset() \OT1/ptm/m/n/10 method
+Underfull \hbox (badness 1603) in paragraph at lines 115--116
+\OT1/ptm/m/n/10 en-vi-ron-ment (\OT1/pcr/m/n/10 Humanoid-v1\OT1/ptm/m/n/10 ), w
+hose \OT1/pcr/m/n/10 reset() \OT1/ptm/m/n/10 method
  []
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 125
+LaTeX Font Info:    Trying to load font information for U+msa on input line 126
 .
 (/home/letizia/.miktex/texmfs/install/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 125
+LaTeX Font Info:    Trying to load font information for U+msb on input line 126
 .
 
 (/home/letizia/.miktex/texmfs/install/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Underfull \hbox (badness 1584) in paragraph at lines 149--150
-\OT1/ptm/m/n/10 and penalties for deviations from the desired direction.
- []
-
-[2 <./humanoid-joints.png>]
-Underfull \hbox (badness 2165) in paragraph at lines 167--183
-[]\OT1/ptm/m/n/10 The final configuration combines target progress and
- []
-
-
-Underfull \hbox (badness 1803) in paragraph at lines 219--229
-\OT1/ptm/m/n/10 are preserved. Other positive movement terms are also
- []
-
-
-Underfull \hbox (badness 2818) in paragraph at lines 219--229
-\OT1/ptm/m/n/10 conditions. Thus, the reward combines target progress,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 286--287
-\OT1/ptm/m/n/10 while the PPO-trained policy learns state-dependent
- []
-
-
-Underfull \hbox (badness 7203) in paragraph at lines 286--287
-\OT1/ptm/m/n/10 entirely from scratch. Furthermore, scheduled support
- []
-
-[3]
-Underfull \hbox (badness 1831) in paragraph at lines 315--316
-\OT1/ptm/m/n/10 periodic evaluations with deterministic actions: a single
- []
-
-
-Underfull \hbox (badness 2111) in paragraph at lines 315--316
-\OT1/ptm/m/n/10 episode, starting 5 m from the target, was run every
- []
-
-
-Underfull \hbox (badness 1881) in paragraph at lines 315--316
-\OT1/ptm/m/n/10 progress toward the target, trunk verticality and lateral
- []
-
-<fig_reward.png, id=28, 2429.075pt x 1270.7475pt>
+) [2 <./humanoid-joints.png>] [3]
+<fig_reward.png, id=153, 2429.075pt x 1270.7475pt>
 File: fig_reward.png Graphic file (type png)
 <use fig_reward.png>
-Package pdftex.def Info: fig_reward.png  used on input line 331.
+Package pdftex.def Info: fig_reward.png  used on input line 332.
 (pdftex.def)             Requested size: 252.0pt x 131.81335pt.
-[4 <./fig_reward.png (PNG copy)>]
-<fig_distance.png, id=36, 1023.825pt x 692.5875pt>
+ [4 <./fig_reward.png (PNG copy)>]
+<fig_distance.png, id=168, 1023.825pt x 692.5875pt>
 File: fig_distance.png Graphic file (type png)
 <use fig_distance.png>
-Package pdftex.def Info: fig_distance.png  used on input line 348.
+Package pdftex.def Info: fig_distance.png  used on input line 349.
 (pdftex.def)             Requested size: 252.0pt x 170.46216pt.
 
-Underfull \hbox (badness 2384) in paragraph at lines 353--354
-\OT1/ptm/m/n/10 Its average progress speed was $[] \OT1/cmr/m/n/10 = 0\OML/cmm/
-m/it/10 :\OT1/cmr/m/n/10 2697$ \OT1/ptm/m/n/10 m/s,
- []
+Underfull \vbox (badness 1509) has occurred while \output is active []
 
-
-Underfull \hbox (badness 3439) in paragraph at lines 376--377
-\OT1/ptm/m/n/10 posture, joint motion, foot contacts and continuity of
- []
-
-
-Underfull \hbox (badness 4303) in paragraph at lines 376--377
-\OT1/ptm/m/n/10 movement. In the evaluated episode, the final policy
- []
-
-
-Underfull \hbox (badness 1635) in paragraph at lines 376--377
-\OT1/ptm/m/n/10 maintained locomotion until reaching the target without
- []
-
-<walking_frame1.png, id=37, 803.0pt x 943.525pt>
+<walking_frame1.png, id=173, 803.0pt x 943.525pt>
 File: walking_frame1.png Graphic file (type png)
 <use walking_frame1.png>
-Package pdftex.def Info: walking_frame1.png  used on input line 380.
+Package pdftex.def Info: walking_frame1.png  used on input line 381.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-<walking_frame2.png, id=38, 803.0pt x 943.525pt>
+<walking_frame2.png, id=174, 803.0pt x 943.525pt>
 File: walking_frame2.png Graphic file (type png)
 <use walking_frame2.png>
-Package pdftex.def Info: walking_frame2.png  used on input line 381.
+Package pdftex.def Info: walking_frame2.png  used on input line 382.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-<walking_frame3.png, id=39, 803.0pt x 943.525pt>
+<walking_frame3.png, id=175, 803.0pt x 943.525pt>
 File: walking_frame3.png Graphic file (type png)
 <use walking_frame3.png>
-Package pdftex.def Info: walking_frame3.png  used on input line 384.
+Package pdftex.def Info: walking_frame3.png  used on input line 385.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-<walking_frame4.png, id=40, 803.0pt x 943.525pt>
+<walking_frame4.png, id=176, 803.0pt x 943.525pt>
 File: walking_frame4.png Graphic file (type png)
 <use walking_frame4.png>
-Package pdftex.def Info: walking_frame4.png  used on input line 385.
+Package pdftex.def Info: walking_frame4.png  used on input line 386.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-[5 <./fig_distance.png (PNG copy)> <./walking_frame1.png (PNG copy)> <./walking
-_frame2.png (PNG copy)> <./walking_frame3.png (PNG copy)> <./walking_frame4.png
- (PNG copy)>]
-Underfull \hbox (badness 2591) in paragraph at lines 397--398
-[]\OT1/ptm/m/n/10 The periodic gait reference gave the movements an
- []
-
-
-Underfull \hbox (badness 2435) in paragraph at lines 399--400
-\OT1/ptm/m/n/10 0.27 m/s in simulation. These values are not directly
- []
-
-
-Underfull \hbox (badness 1708) in paragraph at lines 401--402
-\OT1/ptm/m/n/10 and reward formulations, so their comparison does not
- []
-
-
-Underfull \hbox (badness 1430) in paragraph at lines 401--402
-\OT1/ptm/m/n/10 backlash, control delays and servo response may affect
- []
-
-
-Underfull \hbox (badness 3884) in paragraph at lines 406--407
-[]\OT1/ptm/m/n/10 This paper presented a deep reinforcement learning
- []
-
-
-Underfull \hbox (badness 3815) in paragraph at lines 406--407
-\OT1/ptm/m/n/10 learning-based locomotion strategies for the considered
- []
-
-
-Underfull \hbox (badness 2564) in paragraph at lines 410--412
-\OT1/ptm/m/n/10 comparison with traditional walking controllers. Further
- []
-
-
-Underfull \hbox (badness 2027) in paragraph at lines 466--469
-[]\OT1/ptm/m/n/8 N. Heess \OT1/ptm/m/it/8 et al.\OT1/ptm/m/n/8 , ``Emergence of
- locomotion behaviours in rich
- []
-
-
-Underfull \hbox (badness 1466) in paragraph at lines 471--475
-[]\OT1/ptm/m/n/8 Y. Duan, X. Chen, R. Houthooft, J. Schulman, and P. Abbeel,
- []
-
+ [5 <./fig_distance.png (PNG copy)> <./walking_frame1.png (PNG copy)> <./walkin
+g_frame2.png (PNG copy)> <./walking_frame3.png (PNG copy)> <./walking_frame4.pn
+g (PNG copy)>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -525,15 +537,17 @@ Before submitting the final camera ready copy, remember to:
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
+Package rerunfilecheck Info: File `root.out' has not changed.
+(rerunfilecheck)             Checksum: 3562C9C9049D0ABBC4D930D80BECD421;2461.
  ) 
 Here is how much of TeX's memory you used:
- 4214 strings out of 469168
- 66396 string characters out of 5452701
- 495512 words of memory out of 5000000
- 33445 multiletter control sequences out of 15000+600000
+ 11360 strings out of 469143
+ 177337 string characters out of 5452242
+ 619157 words of memory out of 5000000
+ 40443 multiletter control sequences out of 15000+600000
  672350 words of font info for 126 fonts, out of 8000000 for 9000
- 0 hyphenation exceptions out of 8191
- 57i,12n,65p,1208b,278s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 14 hyphenation exceptions out of 8191
+ 74i,12n,79p,1208b,450s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </home/letizia/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmbx10.p
 fb></home/letizia/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmex10.
 pfb></home/letizia/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi10
@@ -553,9 +567,9 @@ fb></home/letizia/.miktex/texmfs/install/fonts/type1/urw/times/utmb8a.pfb></hom
 e/letizia/.miktex/texmfs/install/fonts/type1/urw/times/utmbi8a.pfb></home/letiz
 ia/.miktex/texmfs/install/fonts/type1/urw/times/utmr8a.pfb></home/letizia/.mikt
 ex/texmfs/install/fonts/type1/urw/times/utmri8a.pfb>
-Output written on root.pdf (6 pages, 4864236 bytes).
+Output written on root.pdf (6 pages, 4883620 bytes).
 PDF statistics:
- 126 PDF objects out of 1000 (max. 8388607)
- 0 named destinations out of 1000 (max. 500000)
- 36 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 285 PDF objects out of 1000 (max. 8388607)
+ 56 named destinations out of 1000 (max. 500000)
+ 172 words of extra memory for PDF output out of 10000 (max. 10000000)
 
