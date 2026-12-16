@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 19:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.15)  16 DEC 2026 20:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -462,7 +462,7 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
 (/home/letizia/.miktex/texmfs/install/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-<humanoid-joints.png, id=117, 1250.6725pt x 1029.8475pt>
+<humanoid-joints.png, id=121, 1250.6725pt x 1029.8475pt>
 File: humanoid-joints.png Graphic file (type png)
 <use humanoid-joints.png>
 Package pdftex.def Info: humanoid-joints.png  used on input line 106.
@@ -484,13 +484,13 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 126
 (/home/letizia/.miktex/texmfs/install/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [2 <./humanoid-joints.png>] [3]
-<fig_reward.png, id=153, 2429.075pt x 1270.7475pt>
+<fig_reward.png, id=157, 2429.075pt x 1270.7475pt>
 File: fig_reward.png Graphic file (type png)
 <use fig_reward.png>
 Package pdftex.def Info: fig_reward.png  used on input line 332.
 (pdftex.def)             Requested size: 252.0pt x 131.81335pt.
  [4 <./fig_reward.png (PNG copy)>]
-<fig_distance.png, id=168, 1023.825pt x 692.5875pt>
+<fig_distance.png, id=172, 1023.825pt x 692.5875pt>
 File: fig_distance.png Graphic file (type png)
 <use fig_distance.png>
 Package pdftex.def Info: fig_distance.png  used on input line 349.
@@ -498,22 +498,22 @@ Package pdftex.def Info: fig_distance.png  used on input line 349.
 
 Underfull \vbox (badness 1509) has occurred while \output is active []
 
-<walking_frame1.png, id=173, 803.0pt x 943.525pt>
+<walking_frame1.png, id=177, 803.0pt x 943.525pt>
 File: walking_frame1.png Graphic file (type png)
 <use walking_frame1.png>
 Package pdftex.def Info: walking_frame1.png  used on input line 381.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-<walking_frame2.png, id=174, 803.0pt x 943.525pt>
+<walking_frame2.png, id=178, 803.0pt x 943.525pt>
 File: walking_frame2.png Graphic file (type png)
 <use walking_frame2.png>
 Package pdftex.def Info: walking_frame2.png  used on input line 382.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-<walking_frame3.png, id=175, 803.0pt x 943.525pt>
+<walking_frame3.png, id=179, 803.0pt x 943.525pt>
 File: walking_frame3.png Graphic file (type png)
 <use walking_frame3.png>
 Package pdftex.def Info: walking_frame3.png  used on input line 385.
 (pdftex.def)             Requested size: 93.23877pt x 109.54688pt.
-<walking_frame4.png, id=176, 803.0pt x 943.525pt>
+<walking_frame4.png, id=180, 803.0pt x 943.525pt>
 File: walking_frame4.png Graphic file (type png)
 <use walking_frame4.png>
 Package pdftex.def Info: walking_frame4.png  used on input line 386.
@@ -538,13 +538,13 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
 Package rerunfilecheck Info: File `root.out' has not changed.
-(rerunfilecheck)             Checksum: 3562C9C9049D0ABBC4D930D80BECD421;2461.
+(rerunfilecheck)             Checksum: CBC3D78898AA12B90955AFBB28260518;2580.
  ) 
 Here is how much of TeX's memory you used:
- 11360 strings out of 469143
- 177337 string characters out of 5452242
+ 11362 strings out of 469143
+ 177357 string characters out of 5452242
  619157 words of memory out of 5000000
- 40443 multiletter control sequences out of 15000+600000
+ 40444 multiletter control sequences out of 15000+600000
  672350 words of font info for 126 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  74i,12n,79p,1208b,450s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -567,9 +567,9 @@ fb></home/letizia/.miktex/texmfs/install/fonts/type1/urw/times/utmb8a.pfb></hom
 e/letizia/.miktex/texmfs/install/fonts/type1/urw/times/utmbi8a.pfb></home/letiz
 ia/.miktex/texmfs/install/fonts/type1/urw/times/utmr8a.pfb></home/letizia/.mikt
 ex/texmfs/install/fonts/type1/urw/times/utmri8a.pfb>
-Output written on root.pdf (6 pages, 4883620 bytes).
+Output written on root.pdf (6 pages, 4884339 bytes).
 PDF statistics:
- 285 PDF objects out of 1000 (max. 8388607)
- 56 named destinations out of 1000 (max. 500000)
- 172 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 289 PDF objects out of 1000 (max. 8388607)
+ 57 named destinations out of 1000 (max. 500000)
+ 180 words of extra memory for PDF output out of 10000 (max. 10000000)
 
